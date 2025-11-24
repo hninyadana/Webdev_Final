@@ -1,0 +1,469 @@
+:root {
+  /* Light Theme Colors (Default) */
+  --bg-primary: #FCF0F0;       /* Main background (light cream) */
+  --bg-secondary: #f4f1f1;     /* Section background (light grey) */
+  --text-primary: #555;        /* Main body text (dark) */
+  --text-heading: #ff9a9e;     /* Heading/Accent color (pink) */
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Soft outer shadow */
+}
+
+.dark-mode {
+  /* Dark Theme Colors */
+  --bg-primary: #121212;        /* Dark background */
+  --bg-secondary: #1e1e1e;      /* Slightly lighter background for contrast */
+  --text-primary: #e0e0e0;      /* Light grey text */
+  --text-heading: #ffb6c1;      /* Slightly lighter pink for visibility */
+  --card-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); /* Lighter shadow */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Lora', serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+
+
+body {
+ background-color: var(--bg-primary); 
+  color: var(--text-primary);
+}
+
+.intro-heading, 
+.introfics h3
+  {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  color: #f5ecec;
+}
+
+.top-bar {
+  background-color:  #ff9a9e;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .top-bar {
+  background-color: var(--bg-secondary);
+  color:  #ff9a9e;
+  text-shadow: 0 0 20px rgba(255, 154, 158, 0.8);
+}
+
+/* 2. NAVBAR & LINKS POLISH (Depth & Movement) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-primary);
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .navbar {
+    /* Restore desktop spacing */
+    justify-content: space-evenly;
+    padding: 10px 30px;
+  }
+  
+  .nav-links {
+    /* Restore desktop gap */
+    gap: 40px;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff9a9e;
+  font-weight: 800;
+  text-shadow: 0 0 20px rgba(255, 154, 158, 0.8);
+}
+
+.logo img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border-color:  #ff9a9e ;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ff9a9e;
+  text-shadow: 0 0 20px rgba(255, 154, 158, 0.8);
+  font-weight: 500;
+  transition: all 0.3s ease-out;
+}
+
+.nav-links a:hover {
+  color: #FF6F91; 
+  transform: translateY(-2px); 
+}
+
+.icons i {
+  margin-left: 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  text-shadow: 0 0 20px rgba(255, 154, 158, 0.8);
+}
+
+/* 3. BUTTON IMPROVEMENTS (Uniform Transition) */
+.btn {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  color: white;
+  padding: 5px 5px;
+  border-radius: 25px;
+  text-decoration: none;
+  margin-top: 5px;
+  display: inline-block;
+  transition: all 0.5s ease-in-out; 
+}
+
+.btn:hover {
+   background-color: #FF6F91;
+}
+
+/* 4. INTRO SECTION REFINEMENT (Centering) */
+.intro {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Semi-transparent black overlay (0.4 means 40% opaque) */
+    background-color: rgba(0, 0, 0, 0.2); 
+    z-index: 0;
+}
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.intro-heading {
+  z-index: 1;
+  max-width: 800px;
+  padding: 30px;
+  text-shadow: 0 0 20px rgba(255, 154, 158, 0.8);
+}
+
+.intro-overlay {
+  z-index: 1;
+  margin-bottom: 50px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Re-defined .btn for intro section, ensuring proper display */
+.btn {
+  display: block;
+  padding: 20px 20px;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: all 0.5s ease-in-out;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: #ff3366;
+}
+
+/* 5. INTROFICS SECTION CONTRAST */
+.introfics {
+  text-align: center;
+  padding: 60px 10px;
+  background: var(--bg-secondary); color: var(--text-heading);
+}
+
+.introfics h3 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+  color: #ff9a9e;
+}
+
+.introfics p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+  /* Ensuring text is readable */
+  color: #ff9a9e;
+}
+
+/* Button override for inline use */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #ff6699;
+  color: white;
+  border-radius: 15px;
+  transition: all 0.3s ease, color 0.3s ease;
+  width: 100%;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: #ff3366;
+  color: #fff;
+}
+
+.products {
+  text-align: center;
+  padding: 10px;
+  background-color: var(--bg-secondary);
+}
+
+.products h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  margin-top: 25px;
+  color: #666;
+}
+
+
+.products p {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px; /* Tighter spacing on small screens */
+  padding: 0 10px;
+  margin-top: 30px;
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    gap: 25px; /* Wider spacing on large screens */
+    max-width: 1200px;
+    margin: 0 auto; 
+  }
+}
+
+/* 6. PRODUCT CARD ENHANCEMENT (Soft Inner Shadow & Dramatic Hover) */
+.product {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow); 
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  padding: 20px;
+}
+
+.product:hover {
+  transform: translateY(-8px); 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+}
+
+.image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+
+.image-container img {
+  width: 100%;
+  height: 500px; 
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  transition: opacity 0.5s ease;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(232, 198, 216, 0.6);
+  color: #222;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+
+.image-container:hover img {
+  opacity: 0.3;
+}
+
+.image-container:hover .overlay {
+  opacity: 1;
+}
+
+.btn {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  color: white;
+  padding: 5px 5px;
+  border-radius: 25px;
+  text-decoration: none;
+  margin-top: 5px;
+  display: inline-block;
+  transition: 0.5s;
+}
+
+.btn:hover {
+   background-color: #FF6F91;
+}
+
+
+#theme-toggle {
+  color: var(--text-heading); 
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  margin-left: 20px; 
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s ease;
+  outline: none; 
+}
+
+#theme-toggle i {
+  font-size: 1.2rem; 
+}
+
+.dark-mode #theme-toggle {
+    color: #ffd700; 
+}
+
+/*footer styles*/
+
+footer {
+  background: #111;
+  color: #ddd;
+  padding: 50px 80px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 20px;
+}
+
+.footer-column h4 {
+  color:  #f8bdbd;
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column a {
+  color: #ddd;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-column a:hover {
+  color: #fff;
+}
+
+.newsletter {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.newsletter input {
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+.newsletter button {
+  padding: 10px 15px;
+  border: none;
+  background: #f8bdbd;
+  color: white;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 40px;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #A2D2FF; 
+  letter-spacing: 1px;
+}
+
+/* --- Tablet/Desktop View --- */
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row; /* Go back to horizontal layout */
+  }
+  
+  /* Restore inline appearance for desktop newsletter */
+  .newsletter input {
+    width: 250px;
+    border-radius: 5px 0 0 5px;
+  }
+  .newsletter button {
+    width: auto;
+    border-radius: 0 5px 5px 0;
+    margin-top: 0;
+  }
+}
